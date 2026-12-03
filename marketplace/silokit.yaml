@@ -1,0 +1,13 @@
+# What this application is made of. Secrets and database credentials never go here (config/runtime.php).
+contracts_version: 0.2.0
+application:
+  name: Marketplace
+  source_directory: src/Marketplace
+real_money: false
+security_mode: puppy
+environment: development
+modules:
+  - name: security
+    version: 0.1.0
+  - name: ecommerce
+    version: 0.1.0

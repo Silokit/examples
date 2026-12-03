@@ -1,0 +1,40 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  marketplace:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: silokit_ci
+          POSTGRES_PASSWORD: silokit_ci
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U silokit_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      MARKETPLACE_TEST_PG_DSN: pgsql:host=localhost;port=5432;dbname=postgres
+      MARKETPLACE_TEST_PG_USER: silokit_ci
+      MARKETPLACE_TEST_PG_PASSWORD: silokit_ci
+    defaults:
+      run:
+        working-directory: marketplace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: bcmath, json, mbstring, pdo, pdo_pgsql
+          coverage: none
+      - run: composer validate --strict
+      # The way an application gets SiloKit: composer install, nothing copied or hand-wired.
+      - run: composer install --no-interaction --no-progress
+      - run: composer test
+      - run: composer demo

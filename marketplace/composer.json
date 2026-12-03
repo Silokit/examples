@@ -1,0 +1,54 @@
+{
+    "name": "silokit/example-marketplace",
+    "description": "SiloKit's thin marketplace example (D36): installs SiloKit with Composer, boots from silokit.yaml, and runs a simulated sale through the facade.",
+    "type": "project",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Silokit/module-core-contracts"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Silokit/module-core"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Silokit/module-security"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Silokit/module-ecommerce"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "silokit/module-core": "^0.1@dev",
+        "silokit/module-ecommerce": "^0.1@dev",
+        "silokit/module-security": "^0.1@dev",
+        "symfony/yaml": "^7.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Marketplace\\": "src/Marketplace/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Marketplace\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "demo": "php bin/demo.php"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
