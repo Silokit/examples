@@ -1,5 +1,30 @@
 # SiloKit examples
 
+| Example | What it shows |
+| --- | --- |
+| [`blank`](#blank) | The Blank template: SiloKit Core and nothing else, ready for your own application |
+| [`marketplace`](#marketplace) | The thin marketplace example (D36): a complete simulated sale through the facade |
+
+## blank
+
+The **Blank** template (v12 §5): SiloKit Core only, for an application built from scratch.
+
+- **Installs `silokit/module-core`** and boots from `silokit.yaml` (`modules: []`). Modules are added
+  to `silokit.yaml` and with `composer require`. Until then the facade says they aren't installed and
+  never installs anything itself.
+- **Your code goes in `src/MyApp/`.** `Notes` is a placeholder feature showing the three rules every
+  action follows: authorized by the Silo's Policy, run in a unit of work, and audited (denials too).
+- **Your data:** your migrations live in `database/migrations/silo` and run in their own namespace
+  (`app:myapp`). Every table holding business data has a `silo_id` and calls
+  `silokit_protect_table()`. Core's migrator refuses to finish otherwise, and the test proves one
+  Silo never sees another's rows.
+
+```bash
+cd blank
+composer install
+MYAPP_TEST_PG_DSN='pgsql:host=localhost;dbname=postgres' MYAPP_TEST_PG_USER=postgres MYAPP_TEST_PG_PASSWORD=… composer test
+```
+
 ## marketplace
 
 The thin marketplace example ([D36](https://github.com/Silokit/docs/blob/main/decisions.md#d36)): proof

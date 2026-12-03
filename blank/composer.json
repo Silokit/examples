@@ -1,0 +1,43 @@
+{
+    "name": "silokit/example-blank",
+    "description": "SiloKit's Blank template: Core only, booted from silokit.yaml, with the application's own code in src/MyApp and its own Silo-isolated tables.",
+    "type": "project",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Silokit/module-core-contracts"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Silokit/module-core"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "silokit/module-core": "^0.1@dev",
+        "symfony/yaml": "^7.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MyApp\\": "src/MyApp/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MyApp\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

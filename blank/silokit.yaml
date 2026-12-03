@@ -1,0 +1,9 @@
+# The Blank template: SiloKit Core and nothing else. Add modules here (and composer require them).
+contracts_version: 0.2.0
+application:
+  name: MyApp
+  source_directory: src/MyApp
+real_money: false
+security_mode: puppy
+environment: development
+modules: []
